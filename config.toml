@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#254E3B"
+backgroundColor = "#F4FBF6"
+secondaryBackgroundColor = "#E9F0EA"
+textColor = "#161D1A"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+baseRadius = "large"
+buttonRadius = "full"
+
+[theme.sidebar]
+backgroundColor = "#EFF5F0"
+secondaryBackgroundColor = "#E9F0EA"

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Stress Check — Botanical Reflection & Campus Insights</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #254E3B;
+      --on-primary: #FFFFFF;
+      --primary-container: #3D6652;
+      --on-primary-container: #B5E2C9;
+      --secondary: #97472E;
+      --secondary-container: #FFDBD0;
+      --on-secondary-container: #772F18;
+      --tertiary-container: #CCE5FF;
+      --on-tertiary-container: #0C334D;
+      --surface: #F4FBF6;
+      --surface-lowest: #FFFFFF;
+      --surface-low: #EFF5F0;
+      --surface-container: #E9F0EA;
+      --surface-high: #E3EAE5;
+      --surface-highest: #DDE4DF;
+      --on-surface: #161D1A;
+      --on-surface-variant: #414944;
+      --outline-variant: #C1C8C2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 15%, #F8FCF9 0%, #EDF5EF 58%, #E4EFE7 100%);
+      color: var(--on-surface);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    /* Always-on ambient particles canvas */
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Frosted glass header */
+    .glass-nav {
+      background: rgba(244, 251, 246, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(37, 78, 59, 0.1);
+    }
+
+    /* Interactive Tree Animations */
+    .tree-aura {
+      background: radial-gradient(circle, rgba(181, 226, 201, 0.65) 0%, rgba(233, 240, 234, 0.3) 65%, transparent 100%);
+      animation: pulseAura 3.4s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+    }
+
+    .tree-trigger:hover .tree-aura {
+      transform: scale(1.07);
+      box-shadow: 0 20px 48px rgba(37, 78, 59, 0.24), 0 0 0 12px rgba(181, 226, 201, 0.45);
+    }
+
+    .tree-trigger:active .tree-aura {
+      transform: scale(0.98);
+    }
+
+    @keyframes pulseAura {
+      0%, 100% {
+        box-shadow: 0 12px 32px rgba(37, 78, 59, 0.14), 0 0 0 0 rgba(37, 78, 59, 0.22);
+      }
+      50% {
+        box-shadow: 0 18px 42px rgba(37, 78, 59, 0.2), 0 0 0 16px rgba(37, 78, 59, 0);
+      }
+    }
+
+    .tree-sway {
+      animation: gentleSway 4.8s ease-in-out infinite;
+      transform-origin: 70px 122px;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    .cue-bob {
+      animation: cueBob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Smooth view transitions */
+    .fade-in-view {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card elevation */
+    .botanical-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(37, 78, 59, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(22, 29, 26, 0.04);
+    }
+
+    /* Pill buttons */
+    .choice-pill {
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 16px;
+      transition: all 140ms ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .choice-pill:hover {
+      background: var(--surface-high);
+      color: var(--on-surface);
+    }
+
+    .choice-pill.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 3px 10px rgba(37, 78, 59, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <!-- Always-On Ambient Floating Botanical Particles (No Toggle) -->
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Navigation Bar (ONLY 3 Main Tabs, No Sidebar) -->
+  <header class="glass-nav sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('self-check', true)" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-full bg-[#254E3B] text-white flex items-center justify-center shadow-sm group-hover:bg-[#3D6652] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">eco</span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-[15px] sm:text-base tracking-tight text-[#161D1A] block">Student Stress Check</span>
+          <span class="text-[11px] text-[#414944] hidden sm:block">Botanical Reflection &amp; Survey</span>
+        </div>
+      </button>
+
+      <!-- 3 Main Upper Tabs -->
+      <nav aria-label="Main navigation" class="flex items-center gap-1 sm:gap-2 bg-[#E9F0EA]/80 p-1 rounded-full border border-[#254E3B]/10">
+        <button id="tab-self-check" onclick="navigateTo('self-check', false)"
+          class="nav-tab px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#254E3B] text-white shadow-sm">
+          Self-Check
+        </button>
+        <button id="tab-insights" onclick="navigateTo('insights', false)"
+          class="nav-tab px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#414944] hover:text-[#161D1A] transition-all">
+          Campus Insights
+        </button>
+        <button id="tab-about" onclick="navigateTo('about', false)"
+          class="nav-tab px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#414944] hover:text-[#161D1A] transition-all">
+          About
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: SELF-CHECK (LANDING TREE HERO + 15-ITEM TEST + RESULTS)       -->
+    <!-- ===================================================================== -->
+    <section id="view-self-check">
+
+      <!-- 1A. FIRST-VISIT CENTERED TREE DASHBOARD -->
+      <div id="landing-tree-hero" class="fade-in-view min-h-[72vh] flex flex-col items-center justify-center text-center px-4 py-6">
+        <button onclick="startSelfCheck()" class="tree-trigger group flex flex-col items-center focus:outline-none cursor-pointer" aria-label="Click the tree to begin your stress check">
+          <!-- Pulsing Circular Botanical Aura + Animated Tree -->
+          <div class="tree-aura w-48 h-48 sm:w-52 sm:h-52 rounded-full flex items-center justify-center mb-4 relative">
+            <svg class="tree-sway w-32 h-32 sm:w-36 sm:h-36" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft Ground Shadow -->
+              <ellipse cx="70" cy="124" rx="34" ry="6" fill="#254E3B" fill-opacity="0.16" />
+              <!-- Trunk & Branches -->
+              <path d="M70 122V74" stroke="#5C4033" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M70 94L53 81" stroke="#5C4033" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M70 86L87 73" stroke="#5C4033" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Layered Foliage Canopy -->
+              <circle cx="48" cy="70" r="24" fill="#3D6652" />
+              <circle cx="92" cy="70" r="24" fill="#2E5A44" />
+              <circle cx="70" cy="48" r="29" fill="#254E3B" />
+              <circle cx="57" cy="56" r="19" fill="#4B7A63" />
+              <circle cx="83" cy="57" r="18" fill="#36624D" />
+              <!-- Glowing Mint Leaves / Blossoms -->
+              <circle cx="62" cy="39" r="3.8" fill="#B5E2C9" />
+              <circle cx="81" cy="47" r="3.2" fill="#B5E2C9" />
+              <circle cx="46" cy="65" r="3.2" fill="#B5E2C9" />
+              <circle cx="93" cy="64" r="3.8" fill="#B5E2C9" />
+              <circle cx="71" cy="61" r="2.8" fill="#E9F0EA" />
+            </svg>
+          </div>
+
+          <!-- Explicit Click Indicator Badge -->
+          <div class="cue-bob inline-flex items-center gap-2 bg-white text-[#254E3B] border border-[#254E3B]/25 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm group-hover:bg-[#254E3B] group-hover:text-white transition-colors mb-6">
+            <span class="material-symbols-outlined text-[18px]">touch_app</span>
+            <span>Click the tree to begin your stress check</span>
+          </div>
+        </button>
+
+        <!-- Hook Line Below the Tree -->
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#161D1A] max-w-xl mb-3">
+          Take a breath. Check in with your mind.
+        </h1>
+        <p class="text-sm sm:text-base text-[#414944] max-w-lg leading-relaxed mb-7">
+          A quiet, 2-minute reflection across 15 everyday university moments—compared privately against <strong class="font-semibold text-[#254E3B]">610 surveyed students</strong>. Nothing is saved.
+        </p>
+
+        <!-- Secondary Quick Links -->
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-[#414944]">
+          <span class="inline-flex items-center gap-1.5 bg-[#E9F0EA] px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-[15px] text-[#254E3B]">lock</span>
+            100% private in your browser
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-[#E9F0EA] px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-[15px] text-[#254E3B]">schedule</span>
+            15 quick statements
+          </span>
+        </div>
+      </div>
+
+      <!-- 1B. SELF-CHECK ASSESSMENT & RESULTS (Shown after clicking the tree) -->
+      <div id="self-check-test-area" class="hidden fade-in-view space-y-6">
+        <!-- Top Back Button -->
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <button onclick="backToMainDashboard()"
+            class="inline-flex items-center gap-2 bg-white hover:bg-[#E9F0EA] text-[#254E3B] border border-[#C1C8C2] hover:border-[#254E3B] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Back to Main Dashboard</span>
+          </button>
+
+          <span class="text-xs font-medium text-[#414944] bg-[#E9F0EA] px-3 py-1.5 rounded-full">
+            University Survey Reference: N = 610
+          </span>
+        </div>
+
+        <!-- Assessment Intro & Privacy Notice -->
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#161D1A] mb-2">Student Stress Check</h1>
+          <p class="text-sm sm:text-base text-[#414944] leading-relaxed max-w-2xl">
+            How is student life affecting you? Tell us how often each statement applies to you, and see how you compare with 610 university students who took part in a survey.
+          </p>
+          <div class="flex items-start gap-2.5 bg-[#E9F0EA] rounded-2xl p-4 mt-4">
+            <span class="material-symbols-outlined text-[#254E3B] mt-0.5">verified_user</span>
+            <p class="text-xs sm:text-sm text-[#414944] leading-relaxed m-0">
+              Not a medical or psychological diagnosis. Your answers are used only while you are on this page and are not stored by this app.
+            </p>
+          </div>
+        </div>
+
+        <!-- "Curious first?" Preset Explorer Bar -->
+        <div class="botanical-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-semibold text-[15px] text-[#161D1A]">Curious first?</p>
+            <p class="text-xs sm:text-sm text-[#414944]">Preview what a typical student in each group looks like:</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="preset-Lower" onclick="applyPreset('Lower')"
+              class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#E9F0EA] text-[#414944] hover:bg-[#E3EAE5] hover:text-[#161D1A] transition-all cursor-pointer">
+              Lower
+            </button>
+            <button id="preset-Moderate" onclick="applyPreset('Moderate')"
+              class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#E9F0EA] text-[#414944] hover:bg-[#E3EAE5] hover:text-[#161D1A] transition-all cursor-pointer">
+              Moderate
+            </button>
+            <button id="preset-Higher" onclick="applyPreset('Higher')"
+              class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#E9F0EA] text-[#414944] hover:bg-[#E3EAE5] hover:text-[#161D1A] transition-all cursor-pointer">
+              Higher
+            </button>
+            <button onclick="clearAllAnswers()"
+              class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#414944] hover:bg-[#E9F0EA] hover:text-[#161D1A] transition-all cursor-pointer">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Grouped Statement Cards (15 Statements Total) -->
+        <div id="question-cards-container" class="space-y-5"></div>
+
+        <!-- Live Progress Tracker -->
+        <div class="botanical-card p-5 sticky bottom-4 z-20 border border-[#254E3B]/15 shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <span id="progress-count-label" class="text-sm font-semibold text-[#254E3B] tabular-nums">0 of 15 answered</span>
+            <span id="progress-hint-label" class="text-xs font-medium text-[#414944]">Answer all 15 to see your match</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#E9F0EA] overflow-hidden">
+            <div id="progress-bar-fill" class="h-full rounded-full bg-[#254E3B] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Dynamic Results Section (Revealed when 15/15 answered) -->
+        <div id="results-section" class="hidden fade-in-view space-y-6"></div>
+
+        <!-- Bottom Back to Main Dashboard Button -->
+        <div class="pt-2 pb-6 flex justify-center">
+          <button onclick="backToMainDashboard()"
+            class="inline-flex items-center gap-2 bg-white hover:bg-[#254E3B] text-[#254E3B] hover:text-white border border-[#254E3B]/30 px-6 py-3 rounded-full text-sm font-semibold shadow-sm transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Back to Main Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: CAMPUS INSIGHTS                                               -->
+    <!-- ===================================================================== -->
+    <section id="view-insights" class="hidden fade-in-view space-y-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#161D1A] mb-2">Campus Insights</h1>
+        <p class="text-sm sm:text-base text-[#414944] leading-relaxed max-w-2xl">
+          Patterns from the 610 university students who answered the survey, and how stress compares across student groups.
+        </p>
+      </div>
+
+      <!-- 3 Headline Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="botanical-card p-5">
+          <p class="text-xs font-medium text-[#414944] uppercase tracking-wider mb-1">Higher stress group</p>
+          <p class="text-2xl sm:text-3xl font-bold text-[#161D1A] tabular-nums">34%</p>
+          <p class="text-xs text-[#414944] mt-1">210 of 610 students</p>
+        </div>
+        <div class="botanical-card p-5">
+          <p class="text-xs font-medium text-[#414944] uppercase tracking-wider mb-1">Highest-scoring area</p>
+          <p class="text-xl sm:text-2xl font-bold text-[#161D1A]">Exams &amp; sleep</p>
+          <p class="text-xs text-[#414944] mt-1">3.5 / 5 on average</p>
+        </div>
+        <div class="botanical-card p-5">
+          <p class="text-xs font-medium text-[#414944] uppercase tracking-wider mb-1">Lowest-scoring area</p>
+          <p class="text-xl sm:text-2xl font-bold text-[#161D1A]">Friends &amp; campus life</p>
+          <p class="text-xs text-[#414944] mt-1">2.1 / 5 on average</p>
+        </div>
+      </div>
+
+      <!-- Three Stress Groups Stacked Bar Card -->
+      <div class="botanical-card p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+            <span class="material-symbols-outlined">donut_small</span>
+          </span>
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">Three stress groups</h2>
+            <p class="text-xs sm:text-sm text-[#414944]">The 610 responses fall into three distinct profiles</p>
+          </div>
+        </div>
+
+        <!-- Stacked Bar -->
+        <div class="space-y-3 pt-1">
+          <div class="w-full h-9 rounded-full overflow-hidden flex text-xs font-semibold shadow-inner">
+            <div style="width: 26.1%; background: #B5E2C9; color: #254E3B;" class="flex items-center justify-center">26%</div>
+            <div style="width: 39.5%; background: #CCE5FF; color: #0C334D;" class="flex items-center justify-center">40%</div>
+            <div style="width: 34.4%; background: #FFDBD0; color: #772F18;" class="flex items-center justify-center">34%</div>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-[#414944]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#B5E2C9]"></span><strong>Lower</strong> (159 students) — low across all four areas</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#CCE5FF]"></span><strong>Moderate</strong> (241 students) — centered on exams &amp; sleep</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#FFDBD0]"></span><strong>Higher</strong> (210 students) — elevated across all areas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Subgroup Comparison Card -->
+      <div class="botanical-card p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+            <span class="material-symbols-outlined">compare_arrows</span>
+          </span>
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">Compare two groups</h2>
+            <p class="text-xs sm:text-sm text-[#414944]">Pick a characteristic and two groups from the survey to compare their average scores</p>
+          </div>
+        </div>
+
+        <!-- Characteristic Pills -->
+        <div class="flex flex-wrap gap-2" id="characteristic-pills">
+          <button onclick="selectCharacteristic('gender')" data-char="gender" class="char-pill choice-pill selected">Gender</button>
+          <button onclick="selectCharacteristic('age_group')" data-char="age_group" class="char-pill choice-pill">Age group</button>
+          <button onclick="selectCharacteristic('stage')" data-char="stage" class="char-pill choice-pill">Stage of study</button>
+          <button onclick="selectCharacteristic('marital_status')" data-char="marital_status" class="char-pill choice-pill">Marital status</button>
+        </div>
+
+        <!-- Group A & Group B Selectors -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="group-a-select" class="block text-xs font-semibold text-[#414944] mb-1.5">Group A (Primary Forest Green)</label>
+            <select id="group-a-select" onchange="renderComparison()"
+              class="w-full rounded-xl border border-[#C1C8C2] bg-white px-3.5 py-2.5 text-sm font-medium text-[#161D1A] focus:outline-none focus:border-[#254E3B]"></select>
+          </div>
+          <div>
+            <label for="group-b-select" class="block text-xs font-semibold text-[#414944] mb-1.5">Group B (Secondary Terracotta)</label>
+            <select id="group-b-select" onchange="renderComparison()"
+              class="w-full rounded-xl border border-[#C1C8C2] bg-white px-3.5 py-2.5 text-sm font-medium text-[#161D1A] focus:outline-none focus:border-[#254E3B]"></select>
+          </div>
+        </div>
+
+        <!-- Dynamic Comparison Charts & Takeaway -->
+        <div id="comparison-output" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: ABOUT                                                         -->
+    <!-- ===================================================================== -->
+    <section id="view-about" class="hidden fade-in-view space-y-5">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#161D1A] mb-2">About</h1>
+        <p class="text-sm sm:text-base text-[#414944] leading-relaxed max-w-2xl">
+          Background on this project, the survey behind it, and how to use it responsibly.
+        </p>
+      </div>
+
+      <div class="botanical-card p-6 space-y-2">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+            <span class="material-symbols-outlined">spa</span>
+          </span>
+          <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">What is this?</h2>
+        </div>
+        <p class="text-sm text-[#414944] leading-relaxed">
+          Student Stress Check is a short reflection tool built around a university student stress survey. It lets you compare how you feel across four everyday areas of university life—exams and sleep, studying, money, and friends and campus life—with the answers of 610 students who took part in the study.
+        </p>
+      </div>
+
+      <div class="botanical-card p-6 space-y-2">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+            <span class="material-symbols-outlined">dataset</span>
+          </span>
+          <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">Where does the data come from?</h2>
+        </div>
+        <p class="text-sm text-[#414944] leading-relaxed">
+          The numbers come from an open dataset of 610 university students at the University of Anbar, Iraq, collected by Dr. Khattab Alheeti and colleagues and published on Mendeley Data (<code class="text-xs bg-[#E9F0EA] px-1.5 py-0.5 rounded text-[#254E3B]">10.17632/428whwsk6c.2</code>). Because every student in the sample attended the same university, the patterns shown here are a starting point for conversation rather than a benchmark for every campus.
+        </p>
+      </div>
+
+      <div class="botanical-card p-6 space-y-2">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+            <span class="material-symbols-outlined">calculate</span>
+          </span>
+          <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">How does the Student Stress Check work?</h2>
+        </div>
+        <p class="text-sm text-[#414944] leading-relaxed">
+          We grouped the 610 survey responses into three stress profiles using k-means clustering across all 15 statements: <strong>Lower</strong> (26% of students), <strong>Moderate</strong> (40%), and <strong>Higher</strong> (34%). When you answer the 15 statements, the tool computes your Euclidean distance to each group's average pattern and shows the closest match alongside your percentile standing in each of the four stress domains.
+        </p>
+      </div>
+
+      <div class="botanical-card p-6 space-y-2">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-10 h-10 rounded-full bg-[#FFDBD0] text-[#97472E] flex items-center justify-center">
+            <span class="material-symbols-outlined">info</span>
+          </span>
+          <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">What it cannot do</h2>
+        </div>
+        <p class="text-sm text-[#414944] leading-relaxed">
+          This tool is not a medical, clinical, or psychological screening instrument. It cannot diagnose anxiety, depression, or any health condition, and demographic patterns in the survey (such as age or year of study) show weak predictive power on their own because stress is shaped heavily by personal circumstances.
+        </p>
+      </div>
+
+      <div class="botanical-card p-6 space-y-2">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+            <span class="material-symbols-outlined">verified_user</span>
+          </span>
+          <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">Your privacy &amp; support</h2>
+        </div>
+        <p class="text-sm text-[#414944] leading-relaxed">
+          Everything runs locally inside your browser session. No answers, scores, or personal identifiers are logged, stored, or transmitted anywhere. If university pressure is weighing on you, please reach out to your campus guidance office, a trusted mentor, or your local student wellness center.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. ALWAYS-ON AMBIENT BOTANICAL PARTICLES (HTML5 Canvas)
+    // =========================================================================
+    (function initParticles() {
+      const canvas = document.getElementById('ambient-particles');
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 38 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 2.2 + Math.random() * 4.2,
+        dx: (Math.random() - 0.5) * 0.35,
+        dy: -0.22 - Math.random() * 0.38,
+        alpha: 0.14 + Math.random() * 0.24,
+        isLeaf: Math.random() > 0.55,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.015
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.dx;
+          p.y += p.dy;
+          p.angle += p.spin;
+
+          if (p.y < -15) {
+            p.y = h + 15;
+            p.x = Math.random() * w;
+          }
+          if (p.x < -15) p.x = w + 15;
+          if (p.x > w + 15) p.x = -15;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = `rgba(61, 102, 82, ${p.alpha})`;
+
+          if (p.isLeaf) {
+            // Subtle botanical leaf petal shape
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.7, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Soft floating spore dot
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r * 0.85, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // =========================================================================
+    // 2. REFERENCE DATA & SCORING ENGINE (Exact University of Anbar Reference)
+    // =========================================================================
+    const CHOICES = ["Never", "Rarely", "Sometimes", "Often", "Always"];
+
+    const QUESTIONS = [
+      "I feel nervous before or during exams.",
+      "I find it difficult to fall asleep because of thinking about studying or examinations.",
+      "I have trouble concentrating during lectures.",
+      "My mind becomes distracted quickly when I start studying.",
+      "I feel irritable or easily angered due to academic pressure.",
+      "My mood changes noticeably during examination periods.",
+      "I find the curriculum more difficult than I can comprehend.",
+      "I feel helpless when coursework accumulates or when there are many university projects.",
+      "Tuition fees or living costs represent a psychological burden for me.",
+      "Financial pressures affect my concentration and academic performance.",
+      "I feel isolated or lonely within the university environment.",
+      "I find it difficult to build friendships or maintain positive relationships with classmates.",
+      "I feel that my relationship with some professors causes me psychological stress.",
+      "I feel sadness or a loss of motivation to continue studying.",
+      "I experience insomnia or difficulty sleeping due to persistent thoughts about university matters."
+    ];
+
+    const CARDS = [
+      { key: "exam_sleep", title: "Exams & sleep", icon: "bedtime", items: [1, 2, 5, 6, 15] },
+      { key: "study_difficulty", title: "Studying", icon: "menu_book", items: [3, 4, 7, 8] },
+      { key: "financial", title: "Money", icon: "payments", items: [9, 10] },
+      { key: "social", title: "Friends, campus life & mood", icon: "diversity_3", items: [11, 12, 13, 14] }
+    ];
+
+    const AREA_NAMES = {
+      exam_sleep: "Exams & sleep",
+      study_difficulty: "Studying",
+      financial: "Money",
+      social: "Friends & campus life"
+    };
+
+    const REFERENCE = {
+      n_respondents: 610,
+      group_order: ["Lower", "Moderate", "Higher"],
+      group_sizes: { Lower: 159, Moderate: 241, Higher: 210 },
+      centroids: {
+        Lower: [2.7547, 2.4591, 2.6667, 2.8428, 2.2767, 2.4591, 1.9497, 2.5912, 2.5031, 2.1824, 1.8365, 1.7547, 1.4843, 1.7987, 1.5346],
+        Moderate: [4.1826, 3.6805, 3.39, 3.6058, 3.9087, 4.2365, 3.1535, 3.7925, 2.9876, 2.5602, 1.7261, 1.6058, 1.4979, 2.6515, 2.6473],
+        Higher: [4.4429, 4.1381, 3.9905, 4.1095, 4.319, 4.4619, 3.8238, 4.3048, 4.2333, 3.9619, 3.3095, 3.2095, 2.6762, 3.7714, 3.8143]
+      },
+      cohort_means: {
+        exam_sleep: 3.531,
+        study_difficulty: 3.429,
+        financial: 3.117,
+        social: 2.132
+      },
+      percentiles: {
+        exam_sleep: [1.0,1.2,1.4,1.6,1.8,1.8,1.8,2.0,2.0,2.162,2.2,2.2,2.4,2.4,2.4,2.4,2.4,2.6,2.6,2.6,2.6,2.6,2.8,2.8,2.8,2.8,3.0,3.0,3.0,3.0,3.0,3.2,3.2,3.2,3.2,3.2,3.2,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.8,3.8,3.8,3.8,3.8,3.8,3.8,3.8,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.4,4.4,4.4,4.4,4.4,4.4,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.8,4.8,4.8,4.8,4.8,5.0,5.0,5.0,5.0,5.0,5.0],
+        study_difficulty: [1.0,1.5,1.5,1.75,1.75,1.75,2.0,2.0,2.0,2.25,2.25,2.25,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.25,4.25,4.25,4.25,4.25,4.25,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.75,4.75,4.75,4.75,4.75,5.0,5.0,5.0,5.0],
+        financial: [1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0],
+        social: [1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.3333,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.6667,1.8033,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.3333,2.3333,2.3333,2.3333,2.3333,2.3333,2.3333,2.3333,2.3333,2.6667,2.6667,2.6667,2.6667,2.6667,2.6667,2.6667,2.6667,3.0,3.0,3.0,3.0,3.0,3.0,3.3333,3.3333,3.3333,3.3333,3.3333,3.3333,3.6667,3.6667,3.6667,3.6667,4.0,4.0,4.0,4.3333,4.3333,4.5767,4.6667,5.0,5.0]
+      }
+    };
+
+    const GROUP_TEXT = {
+      Lower: "Your answers look like students who report <strong>low stress in all four areas</strong>.",
+      Moderate: "Your answers look like students whose stress is <strong>mostly about exams, sleep and studying</strong>, with less coming from money or social life.",
+      Higher: "Your answers look like students who feel stress <strong>across studying, money and social life</strong>, not only exams."
+    };
+
+    const GROUP_STYLE = {
+      Lower: { bg: "#B5E2C9", fg: "#254E3B", icon: "trending_down" },
+      Moderate: { bg: "#CCE5FF", fg: "#0C334D", icon: "trending_flat" },
+      Higher: { bg: "#FFDBD0", fg: "#772F18", icon: "trending_up" }
+    };
+
+    // Campus Insights Dataset
+    const INSIGHTS_DATA = {
+      gender: {
+        label: "Gender",
+        groups: {
+          "Female": { n: 368, scores: { exam_sleep: 3.80, study_difficulty: 3.60, financial: 3.14, social: 2.24 }, shares: { Lower: 15.2, Moderate: 43.8, Higher: 41.0 } },
+          "Male":   { n: 242, scores: { exam_sleep: 3.12, study_difficulty: 3.17, financial: 3.08, social: 1.98 }, shares: { Lower: 42.6, Moderate: 33.1, Higher: 24.4 } }
+        }
+      },
+      age_group: {
+        label: "Age group",
+        groups: {
+          "17–20": { n: 175, scores: { exam_sleep: 3.41, study_difficulty: 3.41, financial: 2.82, social: 2.10 }, shares: { Lower: 32.0, Moderate: 37.1, Higher: 30.9 } },
+          "21–22": { n: 212, scores: { exam_sleep: 3.51, study_difficulty: 3.47, financial: 3.23, social: 2.17 }, shares: { Lower: 24.5, Moderate: 35.4, Higher: 40.1 } },
+          "23–25": { n: 169, scores: { exam_sleep: 3.68, study_difficulty: 3.40, financial: 3.20, social: 2.09 }, shares: { Lower: 21.9, Moderate: 47.3, Higher: 30.8 } },
+          "26+":   { n: 54,  scores: { exam_sleep: 3.56, study_difficulty: 3.40, financial: 3.40, social: 2.23 }, shares: { Lower: 25.9, Moderate: 38.9, Higher: 35.2 } }
+        }
+      },
+      stage: {
+        label: "Stage of study",
+        groups: {
+          "Stage 1":      { n: 73,  scores: { exam_sleep: 3.23, study_difficulty: 3.44, financial: 2.96, social: 2.08 }, shares: { Lower: 28.8, Moderate: 41.1, Higher: 30.1 } },
+          "Stage 2":      { n: 174, scores: { exam_sleep: 3.46, study_difficulty: 3.38, financial: 3.06, social: 2.20 }, shares: { Lower: 32.2, Moderate: 33.9, Higher: 33.9 } },
+          "Stage 3":      { n: 180, scores: { exam_sleep: 3.67, study_difficulty: 3.58, financial: 3.19, social: 2.14 }, shares: { Lower: 20.0, Moderate: 38.9, Higher: 41.1 } },
+          "Stage 4":      { n: 176, scores: { exam_sleep: 3.57, study_difficulty: 3.32, financial: 3.13, social: 2.09 }, shares: { Lower: 26.1, Moderate: 43.8, Higher: 30.1 } },
+          "Postgraduate": { n: 7,   scores: { exam_sleep: 3.86, study_difficulty: 3.43, financial: 3.93, social: 1.86 }, shares: { Lower: 0.0,  Moderate: 71.4, Higher: 28.6 } }
+        }
+      },
+      marital_status: {
+        label: "Marital status",
+        groups: {
+          "Single":  { n: 547, scores: { exam_sleep: 3.52, study_difficulty: 3.43, financial: 3.08, social: 2.14 }, shares: { Lower: 26.3, Moderate: 39.5, Higher: 34.2 } },
+          "Married": { n: 63,  scores: { exam_sleep: 3.64, study_difficulty: 3.45, financial: 3.44, social: 2.10 }, shares: { Lower: 23.8, Moderate: 39.7, Higher: 36.5 } }
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE & NAVIGATION LOGIC
+    // =========================================================================
+    let userAnswers = Array(15).fill(null); // stores 1..5 or null
+    let currentTab = 'self-check';
+    let testStarted = false;
+    let currentCharacteristic = 'gender';
+
+    function navigateTo(tab, resetLanding = false) {
+      currentTab = tab;
+      ['self-check', 'insights', 'about'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const tabEl = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          viewEl.classList.remove('hidden');
+          tabEl.classList.add('bg-[#254E3B]', 'text-white', 'font-semibold', 'shadow-sm');
+          tabEl.classList.remove('text-[#414944]', 'font-medium');
+        } else {
+          viewEl.classList.add('hidden');
+          tabEl.classList.remove('bg-[#254E3B]', 'text-white', 'font-semibold', 'shadow-sm');
+          tabEl.classList.add('text-[#414944]', 'font-medium');
+        }
+      });
+
+      if (tab === 'self-check' && resetLanding) {
+        backToMainDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSelfCheck() {
+      testStarted = true;
+      document.getElementById('landing-tree-hero').classList.add('hidden');
+      document.getElementById('self-check-test-area').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToMainDashboard() {
+      testStarted = false;
+      document.getElementById('self-check-test-area').classList.add('hidden');
+      document.getElementById('landing-tree-hero').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. SELF-CHECK RENDERING & SCORING
+    // =========================================================================
+    function renderQuestionCards() {
+      const container = document.getElementById('question-cards-container');
+      container.innerHTML = CARDS.map(card => {
+        const itemsHtml = card.items.map((qNum, idx) => {
+          const selectedVal = userAnswers[qNum - 1];
+          const pillsHtml = CHOICES.map((label, cIdx) => {
+            const val = cIdx + 1;
+            const isSel = selectedVal === val;
+            return `<button type="button" onclick="setAnswer(${qNum - 1}, ${val})"
+              class="choice-pill ${isSel ? 'selected' : ''}">${label}</button>`;
+          }).join('');
+
+          return `
+            <div class="${idx < card.items.length - 1 ? 'pb-4 border-b border-[#E9F0EA]' : ''}">
+              <p class="text-[15px] text-[#161D1A] leading-relaxed mb-2.5">${QUESTIONS[qNum - 1]}</p>
+              <div class="flex flex-wrap gap-2">${pillsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="botanical-card p-6 space-y-4">
+            <div class="flex items-center gap-3 pb-1">
+              <span class="w-10 h-10 rounded-full bg-[#E9F0EA] text-[#254E3B] flex items-center justify-center">
+                <span class="material-symbols-outlined">${card.icon}</span>
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-semibold text-[#161D1A]">${card.title}</h2>
+                <p class="text-xs font-medium text-[#414944]">${card.items.length} statements</p>
+              </div>
+            </div>
+            <div class="space-y-4">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      updateProgressAndResults();
+    }
+
+    function setAnswer(qIndex, value) {
+      userAnswers[qIndex] = value;
+      renderQuestionCards();
+    }
+
+    function applyPreset(groupName) {
+      const centroid = REFERENCE.centroids[groupName];
+      userAnswers = centroid.map(v => Math.max(1, Math.min(5, Math.round(v))));
+      renderQuestionCards();
+    }
+
+    function clearAllAnswers() {
+      userAnswers = Array(15).fill(null);
+      renderQuestionCards();
+    }
+
+    function computePercentile(score, grid) {
+      let count = 0;
+      for (const g of grid) {
+        if (g <= score + 1e-9) count++;
+      }
+      return Math.min(99, Math.max(1, Math.round(((count - 1) / (grid.length - 1)) * 100)));
+    }
+
+    function scoreAnswers(answers) {
+      // Euclidean distance to each centroid
+      let bestGroup = "Moderate";
+      let minDist = Infinity;
+      for (const grp of REFERENCE.group_order) {
+        const c = REFERENCE.centroids[grp];
+        let sumSq = 0;
+        for (let i = 0; i < 15; i++) {
+          const diff = answers[i] - c[i];
+          sumSq += diff * diff;
+        }
+        const dist = Math.sqrt(sumSq);
+        if (dist < minDist) {
+          minDist = dist;
+          bestGroup = grp;
+        }
+      }
+
+      // Dimension averages (1-indexed mapping)
+      const avg = idxs => idxs.reduce((acc, q) => acc + answers[q - 1], 0) / idxs.length;
+      const dimScores = {
+        exam_sleep: avg([1, 2, 5, 6, 15]),
+        study_difficulty: avg([3, 4, 7, 8]),
+        financial: avg([9, 10]),
+        social: avg([11, 12, 13, 14])
+      };
+
+      const dimensions = {};
+      for (const dim of Object.keys(dimScores)) {
+        dimensions[dim] = {
+          score: dimScores[dim],
+          cohort_mean: REFERENCE.cohort_means[dim],
+          percentile: computePercentile(dimScores[dim], REFERENCE.percentiles[dim])
+        };
+      }
+
+      return { group: bestGroup, dimensions };
+    }
+
+    function updateProgressAndResults() {
+      // Highlight active preset button if answers match
+      ['Lower', 'Moderate', 'Higher'].forEach(g => {
+        const btn = document.getElementById(`preset-${g}`);
+        const presetVals = REFERENCE.centroids[g].map(v => Math.max(1, Math.min(5, Math.round(v))));
+        const matches = userAnswers.every((val, idx) => val === presetVals[idx]);
+        if (matches) {
+          btn.classList.add('bg-[#254E3B]', 'text-white');
+          btn.classList.remove('bg-[#E9F0EA]', 'text-[#414944]');
+        } else {
+          btn.classList.remove('bg-[#254E3B]', 'text-white');
+          btn.classList.add('bg-[#E9F0EA]', 'text-[#414944]');
+        }
+      });
+
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+      document.getElementById('progress-count-label').textContent = `${answeredCount} of 15 answered`;
+      document.getElementById('progress-hint-label').textContent =
+        answeredCount === 15 ? "Ready — view your comparison below" : "Answer all 15 to see your match";
+      document.getElementById('progress-bar-fill').style.width = `${(answeredCount / 15) * 100}%`;
+
+      const resultsEl = document.getElementById('results-section');
+      if (answeredCount < 15) {
+        resultsEl.classList.add('hidden');
+        resultsEl.innerHTML = '';
+        return;
+      }
+
+      const res = scoreAnswers(userAnswers);
+      const grp = res.group;
+      const st = GROUP_STYLE[grp];
+
+      const ranked = Object.entries(res.dimensions).sort((a, b) => b[1].percentile - a[1].percentile);
+      const [topDim, topVals] = ranked[0];
+      const standDim = topVals.percentile >= 67 ? topDim : null;
+
+      const barsHtml = ranked.map(([dim, vals]) => {
+        const p = vals.percentile;
+        const pctText = p >= 50 ? `Higher than ~${p}% of students` : `Lower than ~${100 - p}% of students`;
+        const isStand = dim === standDim;
+        const fillPct = Math.max(2, ((vals.score - 1) / 4) * 100);
+        const avgPct = ((vals.cohort_mean - 1) / 4) * 100;
+
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <div class="sm:col-span-4">
+              <p class="text-sm font-semibold text-[#161D1A]">${AREA_NAMES[dim]}</p>
+              <p class="text-xs font-medium ${isStand ? 'text-[#97472E]' : 'text-[#414944]'} tabular-nums">${pctText}</p>
+            </div>
+            <div class="sm:col-span-7">
+              <div class="relative h-3 rounded-full bg-[#DDE4DF]">
+                <div class="h-full rounded-full ${isStand ? 'bg-[#97472E]' : 'bg-[#254E3B]'} transition-all duration-300" style="width: ${fillPct.toFixed(1)}%;"></div>
+                <div class="absolute -top-1 h-5 w-0.5 bg-[#161D1A]" style="left: ${avgPct.toFixed(1)}%;" title="Survey average: ${vals.cohort_mean.toFixed(1)}"></div>
+              </div>
+            </div>
+            <div class="sm:col-span-1 text-right text-sm font-bold text-[#161D1A] tabular-nums">
+              ${vals.score.toFixed(1)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      resultsEl.classList.remove('hidden');
+      resultsEl.innerHTML = `
+        <div class="botanical-card p-6 sm:p-8 space-y-6 border-2 border-[#254E3B]/20">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#414944]">Your closest match</span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-semibold tabular-nums"
+              style="background: ${st.bg}; color: ${st.fg};">
+              <span class="material-symbols-outlined text-[16px]">${st.icon}</span>
+              <span>${REFERENCE.group_sizes[grp]} of ${REFERENCE.n_respondents} students</span>
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-bold text-[#161D1A] mb-1.5">${grp} stress group</h2>
+            <p class="text-sm sm:text-base text-[#414944] leading-relaxed">${GROUP_TEXT[grp]}</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm font-semibold text-[#161D1A]">Where you stand in each area (1 to 5 scale)</p>
+              <div class="flex items-center gap-4 text-xs font-medium text-[#414944]">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#254E3B] inline-block"></span>Your score</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-0.5 h-3.5 bg-[#161D1A] inline-block"></span>Survey average</span>
+              </div>
+            </div>
+
+            <div class="bg-[#EFF5F0] rounded-2xl p-5 space-y-4">
+              ${barsHtml}
+            </div>
+
+            ${standDim ? `<p class="text-xs sm:text-sm text-[#414944]"><strong class="text-[#97472E]">Where you stand out most:</strong> ${AREA_NAMES[standDim]}.</p>` : ''}
+          </div>
+
+          <div class="bg-[#E9F0EA] rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-2 text-[#254E3B] font-semibold text-sm">
+              <span class="material-symbols-outlined">support_agent</span>
+              <span>What you can do next</span>
+            </div>
+            <ul class="list-disc pl-5 text-xs sm:text-sm text-[#414944] space-y-1.5 leading-relaxed">
+              <li>Talk with a guidance counselor or your campus support services. They can help whatever your result is.</li>
+              <li>Share how you feel with someone you trust, such as a friend, family member, or teacher.</li>
+              <li>If you ever feel unsafe or think about harming yourself, contact your local emergency number or a crisis line right away.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. CAMPUS INSIGHTS SUBGROUP COMPARISON
+    // =========================================================================
+    function selectCharacteristic(charKey) {
+      currentCharacteristic = charKey;
+      document.querySelectorAll('.char-pill').forEach(btn => {
+        if (btn.dataset.char === charKey) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      });
+
+      const groupNames = Object.keys(INSIGHTS_DATA[charKey].groups);
+      const selA = document.getElementById('group-a-select');
+      const selB = document.getElementById('group-b-select');
+
+      selA.innerHTML = groupNames.map((g, i) => `<option value="${g}" ${i === 0 ? 'selected' : ''}>${g} (n=${INSIGHTS_DATA[charKey].groups[g].n})</option>`).join('');
+      selB.innerHTML = groupNames.map((g, i) => `<option value="${g}" ${i === 1 ? 'selected' : ''}>${g} (n=${INSIGHTS_DATA[charKey].groups[g].n})</option>`).join('');
+
+      renderComparison();
+    }
+
+    function renderComparison() {
+      const charObj = INSIGHTS_DATA[currentCharacteristic];
+      const nameA = document.getElementById('group-a-select').value;
+      const nameB = document.getElementById('group-b-select').value;
+      const dataA = charObj.groups[nameA];
+      const dataB = charObj.groups[nameB];
+
+      const dims = ['exam_sleep', 'study_difficulty', 'financial', 'social'];
+      let maxDiff = 0;
+      let maxDim = dims[0];
+      dims.forEach(d => {
+        const diff = Math.abs(dataA.scores[d] - dataB.scores[d]);
+        if (diff > maxDiff) {
+          maxDiff = diff;
+          maxDim = d;
+        }
+      });
+
+      const higherGrp = dataA.scores[maxDim] >= dataB.scores[maxDim] ? nameA : nameB;
+      const takeaway = maxDiff < 0.08
+        ? `${nameA} and ${nameB} report very similar average scores across all four stress areas.`
+        : `The largest gap is in <strong>${AREA_NAMES[maxDim]}</strong>, where <strong>${higherGrp}</strong> scores <strong>${maxDiff.toFixed(2)} points higher</strong> on the 1–5 scale.`;
+
+      const smallSampleNote = (dataA.n < 15 || dataB.n < 15)
+        ? `<div class="text-xs text-[#772F18] bg-[#FFDBD0]/60 px-3.5 py-2 rounded-xl">Note: One selected group has a small sample size (n &lt; 15), so interpret percentages cautiously.</div>`
+        : '';
+
+      const dimBarsHtml = dims.map(d => {
+        const valA = dataA.scores[d];
+        const valB = dataB.scores[d];
+        const pctA = ((valA - 1) / 4) * 100;
+        const pctB = ((valB - 1) / 4) * 100;
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold text-[#161D1A]">
+              <span>${AREA_NAMES[d]}</span>
+              <span class="tabular-nums text-[#414944]">${nameA}: <strong class="text-[#254E3B]">${valA.toFixed(2)}</strong> &nbsp;|&nbsp; ${nameB}: <strong class="text-[#97472E]">${valB.toFixed(2)}</strong></span>
+            </div>
+            <div class="space-y-1">
+              <div class="w-full h-2.5 rounded-full bg-[#DDE4DF] overflow-hidden">
+                <div class="h-full rounded-full bg-[#254E3B] transition-all duration-300" style="width: ${pctA.toFixed(1)}%;"></div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#DDE4DF] overflow-hidden">
+                <div class="h-full rounded-full bg-[#97472E] transition-all duration-300" style="width: ${pctB.toFixed(1)}%;"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const renderShareRow = (label, data) => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-medium text-[#161D1A]">
+            <span>${label} <span class="text-[#414944]">(n=${data.n})</span></span>
+            <span class="text-[#414944] tabular-nums">Lower ${data.shares.Lower}% · Mod ${data.shares.Moderate}% · Higher ${data.shares.Higher}%</span>
+          </div>
+          <div class="w-full h-5 rounded-full overflow-hidden flex text-[10px] font-bold">
+            ${data.shares.Lower > 0 ? `<div style="width:${data.shares.Lower}%; background:#B5E2C9; color:#254E3B;" class="flex items-center justify-center">${data.shares.Lower >= 10 ? data.shares.Lower + '%' : ''}</div>` : ''}
+            ${data.shares.Moderate > 0 ? `<div style="width:${data.shares.Moderate}%; background:#CCE5FF; color:#0C334D;" class="flex items-center justify-center">${data.shares.Moderate >= 10 ? data.shares.Moderate + '%' : ''}</div>` : ''}
+            ${data.shares.Higher > 0 ? `<div style="width:${data.shares.Higher}%; background:#FFDBD0; color:#772F18;" class="flex items-center justify-center">${data.shares.Higher >= 10 ? data.shares.Higher + '%' : ''}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('comparison-output').innerHTML = `
+        ${smallSampleNote}
+        <div class="bg-[#EFF5F0] rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#414944]">Average area scores (1–5)</span>
+            <div class="flex items-center gap-4 text-xs font-medium">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#254E3B] inline-block"></span>${nameA}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#97472E] inline-block"></span>${nameB}</span>
+            </div>
+          </div>
+          ${dimBarsHtml}
+        </div>
+
+        <div class="bg-[#E9F0EA] rounded-2xl p-4 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[#254E3B] mt-0.5">insights</span>
+          <p class="text-xs sm:text-sm text-[#161D1A] leading-relaxed m-0"><strong>What stands out:</strong> ${takeaway}</p>
+        </div>
+
+        <div class="bg-[#EFF5F0] rounded-2xl p-5 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#414944]">Stress group distribution within each group</p>
+          ${renderShareRow(nameA, dataA)}
+          ${renderShareRow(nameB, dataB)}
+        </div>
+      `;
+    }
+
+    // Initialize Views on Load
+    renderQuestionCards();
+    selectCharacteristic('gender');
+  </script>
+</body>
+</html>
